@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vidas que importan | UCA - Campus de Jerez</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-sand: #F7F2EA;
+            --bg-sand-dark: #EBE0D0;
+            --terracotta: #C25934;
+            --terracotta-dark: #9E4222;
+            --ochre: #D99B26;
+            --navy: #1B2A4A;
+            --navy-light: #2C3E66;
+            --text-dark: #232323;
+            --text-muted: #5A554E;
+            --white: #FFFFFF;
+            --border-color: #DCD0BE;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-sand);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .badge-font {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Navegación */
+        header {
+            background-color: var(--navy);
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .nav-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo span {
+            color: var(--ochre);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--bg-sand);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--ochre);
+        }
+
+        .btn-nav {
+            background-color: var(--terracotta);
+            color: var(--white) !important;
+            padding: 0.5rem 1.1rem;
+            border-radius: 6px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-nav:hover {
+            background-color: var(--terracotta-dark);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--bg-sand-dark) 0%, var(--bg-sand) 100%);
+            border-bottom: 2px solid var(--border-color);
+            padding: 4.5rem 1.5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .uni-tag {
+            display: inline-block;
+            background-color: var(--navy);
+            color: var(--white);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6vw, 4.5rem);
+            color: var(--terracotta);
+            line-height: 1.05;
+            margin-bottom: 1rem;
+        }
+
+        .hero p.subtitle {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: var(--navy);
+            font-weight: 600;
+            max-width: 750px;
+            margin: 0 auto 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 1.8rem;
+            border-radius: 8px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: transform 0.2s, background-color 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background-color: var(--terracotta);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--terracotta-dark);
+        }
+
+        .btn-secondary {
+            background-color: var(--navy);
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--navy-light);
+        }
+
+        /* Secciones generales */
+        section {
+            padding: 4.5rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-tag {
+            color: var(--terracotta);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: block;
+            margin-bottom: 0.4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            color: var(--navy);
+            margin-bottom: 0.8rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        /* Grid de Contexto / Rutas */
+        .routes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .card h3 {
+            color: var(--terracotta);
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        /* Sección Curso con Créditos */
+        .course-section {
+            background-color: var(--white);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .course-banner {
+            background-color: var(--navy);
+            color: var(--white);
+            border-radius: 14px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .course-banner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .ects-badge {
+            background-color: var(--ochre);
+            color: var(--navy);
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .ects-badge .number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1;
+            display: block;
+        }
+
+        .ects-badge .label {
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+        }
+
+        .ects-badge .hours {
+            display: block;
+            margin-top: 0.4rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            background: rgba(255,255,255,0.4);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+        }
+
+        .course-details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .detail-box {
+            background-color: var(--bg-sand);
+            border-left: 4px solid var(--terracotta);
+            padding: 1.5rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .detail-box h4 {
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .modules-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1rem;
+        }
+
+        .modules-list li {
+            background-color: var(--bg-sand);
+            padding: 1rem 1.2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            font-weight: 500;
+        }
+
+        .module-num {
+            background-color: var(--terracotta);
+            color: var(--white);
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            padding: 0.15rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        /* Sección Yincana */
+        .stations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .station-card {
+            background-color: var(--white);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--ochre);
+            border-radius: 10px;
+            padding: 1.5rem;
+        }
+
+        .station-card span {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--terracotta);
+            text-transform: uppercase;
+        }
+
+        .station-card h4 {
+            font-size: 1.2rem;
+            color: var(--navy);
+            margin: 0.3rem 0 0.6rem;
+        }
+
+        /* Formulario de Inscripción */
+        .form-section {
+            background-color: var(--bg-sand-dark);
+            border-top: 2px solid var(--border-color);
+        }
+
+        .form-wrapper {
+            max-width: 720px;
+            margin: 0 auto;
+            background-color: var(--white);
+            padding: 2.5rem;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 1.3rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--navy);
+            font-size: 0.95rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 1px solid #C8BFA8;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background-color: #FCFBF9;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--terracotta);
+            background-color: var(--white);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            margin-top: 1rem;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            margin-top: 0.25rem;
+        }
+
+        .checkbox-group label {
+            font-weight: 400;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .success-message {
+            display: none;
+            background-color: #E6F4EA;
+            border: 1px solid #34A853;
+            color: #1E4620;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            text-align: center;
+        }
+
+        /* Entidades y Footer */
+        .partners {
+            background-color: var(--white);
+            padding: 3rem 1.5rem;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .partners-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem 2rem;
+            margin-top: 1.2rem;
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 0.95rem;
+        }
+
+        footer {
+            background-color: var(--navy);
+            color: var(--bg-sand-dark);
+            text-align: center;
+            padding: 2rem 1.5rem;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra de Navegación -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">VIDAS QUE <span>IMPORTAN</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#proyecto">El Proyecto</a></li>
+                    <li><a href="#curso">Curso (3 ECTS)</a></li>
+                    <li><a href="#yincana">Yincana</a></li>
+                    <li><a href="#inscripcion" class="btn-nav">Inscribirme</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Portada / Hero -->
+    <section class="hero">
+        <div class="hero-container">
+            <span class="uni-tag">UNIVERSIDAD DE CÁDIZ · CAMPUS DE JEREZ · FACULTAD DE CIENCIAS DEL TRABAJO</span>
+            <h1>VIDAS QUE IMPORTAN</h1>
+            <p class="subtitle">Sensibilización, formación especializada y acción colectiva frente a la desaparición de personas migrantes en las rutas fronterizas.</p>
+            <div class="hero-buttons">
+                <a href="#curso" class="btn btn-primary">Ver Curso con Créditos ECTS</a>
+                <a href="#inscripcion" class="btn btn-secondary">Formulario de Inscripción</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Información del Proyecto -->
+    <section id="proyecto">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Contexto y Realidad</span>
+                <h2>Conectando dos corredores migratorios</h2>
+                <p>Un espacio universitario para abordar la desaparición de personas migrantes desde los derechos humanos, el acompañamiento psicosocial frente al duelo ambiguo y la voz en primera persona de las familias buscadoras.</p>
+            </div>
+
+            <div class="routes-grid">
+                <div class="card">
+                    <h3>Ruta Centroamericana</h3>
+                    <p>Miles de personas emprenden el tránsito desde países como <strong>Honduras</strong> hacia México y EE. UU. Ante la falta de respuestas institucionales, comités de madres como <em>Amor y Fe</em> lideran la búsqueda y denuncia frente al duelo ambiguo.</p>
+                </div>
+                <div class="card">
+                    <h3>Frontera Sur y Ruta Atlántica</h3>
+                    <p>Desde <strong>Cádiz</strong> vivimos de cerca la realidad del Estrecho de Gibraltar, Ceuta, Melilla y la ruta Atlántica hacia Canarias. Junto a <em>Caminando Fronteras</em>, <em>AMDH-Nador</em> y familias de <em>Senegal</em>, analizamos el impacto en origen y tránsito.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apartado del Curso con Créditos -->
+    <section id="curso" class="course-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Formación Universitaria</span>
+                <h2>Programa Formativo Especializado</h2>
+                <p>Capacitación teórico-práctica diseñada junto a profesionales expertos y comités de familiares buscadores.</p>
+            </div>
+
+            <div class="course-banner">
+                <div>
+                    <h3 style="font-size: 1.8rem; color: var(--ochre); margin-bottom: 0.6rem;">Intervención social y derechos humanos en contextos de desaparición migratoria</h3>
+                    <p style="color: #E2E8F0; margin-bottom: 1rem;">Dirigido principalmente al alumnado de <strong>Trabajo Social, Derecho, Criminología y Seguridad, Gestión y Administración Pública, Enfermería y Psicología</strong> de la UCA.</p>
+                    <p style="font-size: 0.9rem; color: #CBD5E1;"><strong>Modalidad:</strong> Presencial en horario de tarde (Campus de Jerez) con conexiones virtuales sincronizadas desde Honduras, Marruecos y Senegal.</p>
+                </div>
+                <div class="ects-badge">
+                    <span class="number">3</span>
+                    <span class="label">Créditos ECTS</span>
+                    <span class="hours">80 Horas · 20 Plazas</span>
+                </div>
+            </div>
+
+            <div class="course-details-grid">
+                <div class="detail-box">
+                    <h4>📅 Calendario y Horario</h4>
+                    <p>Desarrollo progresivo a lo largo de 3 meses en <strong>horario de tarde</strong>, diseñado para compatibilizarse con tus asignaturas obligatorias y evitar semanas de exámenes.</p>
+                </div>
+                <div class="detail-box">
+                    <h4>🤝 Metodología Participativa</h4>
+                    <p>Incluye sesiones técnicas con especialistas del <strong>Comité Internacional de la Cruz Roja (CICR)</strong> y testimonios directos de madres y familias buscadoras.</p>
+                </div>
+                <div class="detail-box">
+                    <h4>🎓 Certificación y Evaluación</h4>
+                    <p>Inscripción gratuita (plazas limitadas a 50 estudiantes). Incluye guía docente aprobada, resolución de casos prácticos y certificado para reconocimiento de 3 ECTS.</p>
+                </div>
+            </div>
+
+            <h3 style="color: var(--navy); margin-bottom: 1.2rem; font-size: 1.5rem;">Contenidos y Módulos Temáticos</h3>
+            <ul class="modules-list">
+                <li><span class="module-num">01</span> Políticas migratorias y externalización de fronteras</li>
+                <li><span class="module-num">02</span> Violencias específicas y violencia de género en las rutas</li>
+                <li><span class="module-num">03</span> Impacto psicosocial de la desaparición y duelo ambiguo</li>
+                <li><span class="module-num">04</span> Protocolos humanitarios de búsqueda e identificación</li>
+                <li><span class="module-num">05</span> Intervención social y acompañamiento con enfoque centrado en la persona</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Apartado de la Yincana -->
+    <section id="yincana">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Actividad Abierta en el Campus</span>
+                <h2>Yincana de Sensibilización</h2>
+                <p>Una experiencia vivencial en los espacios exteriores del Campus de Jerez para ponerse en la piel de quienes cruzan fronteras y de las familias que buscan.</p>
+            </div>
+
+            <div class="stations-grid">
+                <div class="station-card">
+                    <span>Estación 01</span>
+                    <h4>Trámites imposibles</h4>
+                    <p>El laberinto burocrático y la ausencia de vías legales y seguras para migrar.</p>
+                </div>
+                <div class="station-card">
+                    <span>Estación 02</span>
+                    <h4>Barreras y muros</h4>
+                    <p>Obstáculos físicos, controles fronterizos y externalización de fronteras.</p>
+                </div>
+                <div class="station-card">
+                    <span>Estación 03</span>
+                    <h4>Peligros en ruta</h4>
+                    <p>Los riesgos del tránsito clandestino y la desprotección en el camino.</p>
+                </div>
+                <div class="station-card">
+                    <span>Estación 04</span>
+                    <h4>Falta de información</h4>
+                    <p>La incomunicación y la ausencia de protocolos unificados de registro.</p>
+                </div>
+                <div class="station-card">
+                    <span>Estación 05</span>
+                    <h4>El duelo ambiguo</h4>
+                    <p>La incertidumbre permanente que viven las familias al no tener respuestas.</p>
+                </div>
+                <div class="station-card">
+                    <span>Estación 06</span>
+                    <h4>Búsqueda colectiva</h4>
+                    <p>Redes de solidaridad y organización de los comités de familiares buscadores.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formulario Inicial de Inscripción -->
+    <section id="inscripcion" class="form-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Participa</span>
+                <h2>Formulario Inicial de Inscripción</h2>
+                <p>Completa tus datos para reservar tu plaza en el Curso Especializado (3 ECTS) o inscribirte en la Yincana de Sensibilización.</p>
+            </div>
+
+            <div class="form-wrapper">
+                <form id="registrationForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nombre">Nombre y Apellidos *</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Ej. Laura García Pérez" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico institucional (UCA) *</label>
+                            <input type="email" id="email" name="email" placeholder="nombre.apellido@alum.uca.es" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="telefono">Teléfono de contacto *</label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="Ej. 600 000 000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="actividad">Actividad a la que te inscribes *</label>
+                            <select id="actividad" name="actividad" required>
+                                <option value="" disabled selected>Selecciona una opción...</option>
+                                <option value="curso">Curso Especializado (80h / 3 Créditos ECTS)</option>
+                                <option value="yincana">Yincana de Sensibilización (Campus de Jerez)</option>
+                                <option value="voluntariado">Voluntariado dinamizador de la Yincana</option>
+                                <option value="ambas">Curso Especializado + Yincana</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="titulacion">Grado / Titulación *</label>
+                            <select id="titulacion" name="titulacion" required>
+                                <option value="" disabled selected>Selecciona tu titulación...</option>
+                                <option value="trabajo-social">Grado en Trabajo Social</option>
+                                <option value="derecho">Grado en Derecho</option>
+                                <option value="criminologia">Grado en Criminología y Seguridad</option>
+                                <option value="gap">Grado en Gestión y Administración Pública</option>
+                                <option value="enfermeria">Grado en Enfermería</option>
+                                <option value="psicologia">Grado en Psicología</option>
+                                <option value="otra">Otra titulación / Comunidad universitaria</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="curso-academico">Curso actual *</label>
+                            <select id="curso-academico" name="curso-academico" required>
+                                <option value="" disabled selected>Selecciona curso...</option>
+                                <option value="1">1º Curso</option>
+                                <option value="2">2º Curso</option>
+                                <option value="3">3º Curso</option>
+                                <option value="4">4º Curso</option>
+                                <option value="posgrado">Máster / Posgrado / Otros</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="motivacion">Breve motivación o comentario (opcional)</label>
+                        <textarea id="motivacion" name="motivacion" rows="3" placeholder="Cuéntanos brevemente por qué te interesa participar o si te inscribes en equipo para la yincana..."></textarea>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="privacidad" required>
+                        <label for="privacidad">Acepto el tratamiento de mis datos exclusivamente para la gestión académica y organizativa del proyecto "Vidas que importan" en la Universidad de Cádiz.</label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem; font-size: 1.05rem;">Enviar Preinscripción</button>
+                </form>
+
+                <div id="successMessage" class="success-message">
+                    <h4 style="margin-bottom: 0.4rem; font-size: 1.2rem;">¡Preinscripción recibida correctamente!</h4>
+                    <p>Gracias por sumarte a <strong>Vidas que importan</strong>. Nos pondremos en contacto contigo a través de tu correo universitario para confirmarte tu plaza y los detalles de inicio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Entidades Participantes -->
+    <div class="partners">
+        <div class="container">
+            <span class="section-tag">Alianza Académica y Social</span>
+            <h3 style="color: var(--navy); font-size: 1.4rem;">Entidades que hacen posible este proyecto</h3>
+            <div class="partners-list">
+                <span>Facultad de Ciencias del Trabajo (UCA)</span> ·
+                <span>Comité Amor y Fe (Honduras)</span> ·
+                <span>Colectivo Caminando Fronteras</span> ·
+                <span>AMDH - Sección Nador</span> ·
+                <span>Red de Familias de Thiaroye-sur-Mer (Senegal)</span> ·
+                <span>Comité Internacional de la Cruz Roja (CICR)</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>Proyecto: <strong>Vidas que importan: sensibilización y acción colectiva frente a la desaparición de personas migrantes</strong></p>
+        <p style="margin-top: 0.4rem; opacity: 0.8;">Universidad de Cádiz · Campus de Jerez de la Frontera</p>
+    </footer>
+
+    <!-- Script para gestionar el envío del formulario -->
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Oculta el formulario y muestra el mensaje de confirmación
+            this.style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>
